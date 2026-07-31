@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bilifetch"
+version = "1.0.0"
+description = "A focused Bilibili video downloader for Windows 11"
+requires-python = ">=3.11"
+dependencies = [
+  "PySide6==6.9.1",
+  "requests==2.32.4",
+  "qrcode==8.2",
+  "Pillow==11.3.0",
+]
+
+[project.gui-scripts]
+bilifetch = "bilifetch.app:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
